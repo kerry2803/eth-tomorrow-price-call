@@ -32,3 +32,9 @@ import os
 os.makedirs("/output", exist_ok=True)
 with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
     f.write(LINE)
+
+# Read-back verification (revision): re-read what was written and fail
+# hard if it differs from LINE, so a silent partial write can never pass.
+with open("/output/entry.txt", "r", encoding="utf-8", newline="") as f:
+    if f.read() != LINE:
+        raise SystemExit("entry.txt read-back mismatch")
